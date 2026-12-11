@@ -16,3 +16,7 @@ person would then push to GitHub without writing any Kubernetes YAML:
 
 There is intentionally no `.ankra/` directory: the point is to watch Ankra
 generate the manifests itself.
+
+## Deploy to Ankra
+
+[Deploy Notes to Ankra](https://platform.ankra.app/next/deploy?repo=ankraio/ankra-notes) puts an Express notes API with PostgreSQL on your Ankra playground with a live HTTPS address. It needs no Git connection and nothing to type: the database password and the link preview key are generated for you. The deploy file is `.ankra/deploy.yaml` and its manifests are in `deploy/manifests/`; the image is public and pinned by digest. To change the code, fork the repository and add it to Ankra as an application.
