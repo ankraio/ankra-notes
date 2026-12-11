@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: notes
+  namespace: notes
+  labels:
+    app.kubernetes.io/name: notes
+  annotations:
+    cert-manager.io/cluster-issuer: ${{ ankra.CLUSTER_ISSUER }}
+spec:
+  ingressClassName: ${{ ankra.INGRESS_CLASS }}
+  tls:
+    - hosts:
+        - notes.${{ ankra.cluster_domain }}
+      secretName: notes-tls
+  rules:
+    - host: notes.${{ ankra.cluster_domain }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: notes
+                port:
+                  name: http
